@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-ink: #1e1a17;
+  --color-ink-soft: #4a423b;
+  --color-muted: #6e655c;
+  --color-cream: #fffdf8;
+  --color-sand: #f6efe6;
+  --color-sand-deep: #ede2d3;
+  --color-blush: #fbe7de;
+  --color-sage: #e6ede3;
+  --color-line: #e8ddcf;
+  --color-gold: #c99a4b;
+  --color-gold-deep: #94601c;
+  --color-coral: #e07a5f;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-slide-in: slide-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  ::selection { background: var(--color-blush); }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 2px; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8; }
+@utility eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-deep; }
+@utility btn { @apply inline-flex h-12 items-center justify-center gap-2 px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-ink text-cream hover:bg-gold-deep; }
+@utility btn-outline { @apply btn border border-ink text-ink hover:bg-ink hover:text-cream; }
+@utility input { @apply h-12 w-full border border-line bg-white px-4 text-[15px] text-ink placeholder:text-muted/80 outline-none transition focus:border-ink; }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
